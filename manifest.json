@@ -1,0 +1,10 @@
+{
+  "name": "FSP Flashcards & STEM Blitz",
+  "short_name": "FSP Blitz",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0d18",
+  "theme_color": "#0a0d18",
+  "lang": "ru",
+  "icons": []
+}

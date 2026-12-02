@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0d18" />
+  <title>FSP Flashcards & STEM Blitz · München T-Kurs</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="brand" id="brand-home" title="На главную">
+          <span class="brand-logo">FSP</span>
+          <span class="brand-text">Flashcards <span class="accent">&amp; Blitz</span></span>
+        </button>
+        <div class="exam-countdowns" id="exam-countdowns"></div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="header-stats" id="header-stats"></div>
+        <button class="btn btn-warn btn-sm" id="btn-nav-blitz">⚡ Блиц-задачи</button>
+        <button class="btn btn-ghost btn-sm" id="btn-fs-map" title="Что есть в Formelsammlung">📖 Справочник</button>
+        <button class="btn btn-ghost btn-sm" id="btn-add-card" title="Добавить свою карточку">➕ Карточка</button>
+        <button class="btn btn-ghost btn-sm" id="btn-stats" title="Статистика и бэкап">📊</button>
+        <button class="btn btn-ghost btn-sm" id="btn-theme" title="Сменить тему">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app-main">
+    <div class="loading-box">Загрузка карточек FSP...</div>
+  </main>
+
+  <div id="modal-root"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="./data/decks.js?v=4"></script>
+  <script src="./data/cards-physik.js?v=4"></script>
+  <script src="./data/cards-mathe.js?v=4"></script>
+  <script src="./data/cards-deutsch.js?v=4"></script>
+  <script src="./data/blitz-curated.js?v=4"></script>
+  <script src="./js/math-render.js?v=4"></script>
+  <script src="./js/storage.js?v=4"></script>
+  <script src="./js/blitz-generators.js?v=4"></script>
+  <script src="./js/modes-quizlet.js?v=4"></script>
+  <script src="./js/modes-blitz.js?v=4"></script>
+  <script src="./js/app.js?v=4"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').then((reg) => reg.update()).catch(() => { });
+    }
+  </script>
+</body>
+
+</html>
